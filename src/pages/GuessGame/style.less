@@ -1,0 +1,60 @@
+.container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	padding: 20px;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+	.card {
+		width: 100%;
+		max-width: 600px;
+		border-radius: 8px;
+		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+		:global {
+			.ant-card-body {
+				padding: 40px;
+			}
+		}
+	}
+
+	.inputSection {
+		display: flex;
+		justify-content: center;
+		margin: 20px 0;
+
+		:global {
+			.ant-input-number {
+				width: 100%;
+			}
+		}
+	}
+
+	.messageBox {
+		animation: slideIn 0.3s ease-in-out;
+	}
+
+	.guessList {
+		background-color: #fafafa;
+		padding: 16px;
+		border-radius: 4px;
+
+		h3 {
+			margin-bottom: 12px;
+			font-size: 14px;
+			font-weight: 600;
+		}
+	}
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

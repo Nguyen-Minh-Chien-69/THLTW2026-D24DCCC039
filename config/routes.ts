@@ -42,6 +42,18 @@
 		icon: 'OrderedListOutlined',
 		component: './TodoList',
 	},
+	{
+		path: '/guess-game',
+		name: 'GuessGame',
+		icon: 'BorderlessOutlined',
+		component: './GuessGame',
+	},
+	{
+		path: '/learning-tracker',
+		name: 'LearningTracker',
+		icon: 'BookOutlined',
+		component: './LearningTracker',
+	},
 
 	// DANH MUC HE THONG
 	// {
