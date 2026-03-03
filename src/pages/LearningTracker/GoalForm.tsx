@@ -26,7 +26,7 @@ const GoalForm: React.FC<GoalFormProps> = ({ visible, onCancel, subjectId, subje
 
 	return (
 		<Modal
-			title="Thiết Lập Mục Tiêu Tháng Này"
+			title='Thiết Lập Mục Tiêu Tháng Này'
 			visible={visible}
 			onCancel={() => {
 				form.resetFields();
@@ -34,19 +34,10 @@ const GoalForm: React.FC<GoalFormProps> = ({ visible, onCancel, subjectId, subje
 			}}
 			footer={null}
 		>
-			<Form
-				form={form}
-				layout="vertical"
-				onFinish={handleSubmit}
-				initialValues={{ subjectId }}
-			>
+			<Form form={form} layout='vertical' onFinish={handleSubmit} initialValues={{ subjectId }}>
 				{!subjectId && (
-					<Form.Item
-						name="subjectId"
-						label="Môn Học"
-						rules={[{ required: true, message: 'Vui lòng chọn môn học' }]}
-					>
-						<Select placeholder="Chọn môn học">
+					<Form.Item name='subjectId' label='Môn Học' rules={[{ required: true, message: 'Vui lòng chọn môn học' }]}>
+						<Select placeholder='Chọn môn học'>
 							{subjects.map((s) => (
 								<Select.Option key={s.id} value={s.id}>
 									{s.name}
@@ -56,14 +47,14 @@ const GoalForm: React.FC<GoalFormProps> = ({ visible, onCancel, subjectId, subje
 					</Form.Item>
 				)}
 				<Form.Item
-					name="targetHours"
-					label="Mục Tiêu Giờ Học (giờ)"
+					name='targetHours'
+					label='Mục Tiêu Giờ Học (giờ)'
 					rules={[{ required: true, message: 'Vui lòng nhập mục tiêu giờ học' }]}
 				>
-					<InputNumber min={0} placeholder="10" />
+					<InputNumber min={0} placeholder='10' />
 				</Form.Item>
 				<Form.Item>
-					<Button type="primary" htmlType="submit" block>
+					<Button type='primary' htmlType='submit' block>
 						Thiết Lập
 					</Button>
 				</Form.Item>

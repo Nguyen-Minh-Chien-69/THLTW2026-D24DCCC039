@@ -35,21 +35,12 @@ const SubjectForm: React.FC<SubjectFormProps> = ({ visible, onCancel, isEdit, ed
 			}}
 			footer={null}
 		>
-			<Form
-				form={form}
-				layout="vertical"
-				onFinish={handleSubmit}
-				initialValues={{ name: initialValue }}
-			>
-				<Form.Item
-					name="name"
-					label="Tên Môn Học"
-					rules={[{ required: true, message: 'Vui lòng nhập tên môn học' }]}
-				>
-					<Input placeholder="Toán, Văn, Anh, ..." />
+			<Form form={form} layout='vertical' onFinish={handleSubmit} initialValues={{ name: initialValue }}>
+				<Form.Item name='name' label='Tên Môn Học' rules={[{ required: true, message: 'Vui lòng nhập tên môn học' }]}>
+					<Input placeholder='Toán, Văn, Anh, ...' />
 				</Form.Item>
 				<Form.Item>
-					<Button type="primary" htmlType="submit" block>
+					<Button type='primary' htmlType='submit' block>
 						{isEdit ? 'Cập nhật' : 'Thêm'}
 					</Button>
 				</Form.Item>

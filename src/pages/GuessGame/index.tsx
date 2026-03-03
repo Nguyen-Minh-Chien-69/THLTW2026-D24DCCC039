@@ -4,8 +4,7 @@ import { useEffect, useState } from 'react';
 import styles from './style.less';
 
 const GuessGame: React.FC = () => {
-	const { secretNumber, guesses, message, gameStatus, attemptsLeft, initGame, makeGuess } =
-		useModel('guessgame');
+	const { secretNumber, guesses, message, gameStatus, attemptsLeft, initGame, makeGuess } = useModel('guessgame');
 	const [inputValue, setInputValue] = useState<string>('');
 
 	useEffect(() => {
@@ -36,33 +35,28 @@ const GuessGame: React.FC = () => {
 					<p>Hãy đoán một số từ 1 đến 100. Bạn có 10 lượt đoán!</p>
 				</div>
 
-				<Row gutter={[16, 16]} justify="center" style={{ marginBottom: 30 }}>
+				<Row gutter={[16, 16]} justify='center' style={{ marginBottom: 30 }}>
 					<Col xs={24} sm={12} md={8}>
-						<Statistic title="Lượt còn lại" value={attemptsLeft} suffix="/ 10" />
+						<Statistic title='Lượt còn lại' value={attemptsLeft} suffix='/ 10' />
 					</Col>
 					<Col xs={24} sm={12} md={8}>
-						<Statistic title="Số lần đã đoán" value={guesses.length} />
+						<Statistic title='Số lần đã đoán' value={guesses.length} />
 					</Col>
 				</Row>
 
 				<div className={styles.inputSection}>
 					<Space.Compact style={{ width: '100%' }}>
 						<Input
-							type="number"
-							placeholder="Nhập số từ 1 đến 100"
+							type='number'
+							placeholder='Nhập số từ 1 đến 100'
 							value={inputValue}
 							onChange={(e) => setInputValue(e.target.value)}
 							onKeyPress={handleKeyPress}
 							disabled={gameStatus !== 'playing'}
-							min="1"
-							max="100"
+							min='1'
+							max='100'
 						/>
-						<Button
-							type="primary"
-							onClick={handleGuess}
-							disabled={gameStatus !== 'playing'}
-							loading={false}
-						>
+						<Button type='primary' onClick={handleGuess} disabled={gameStatus !== 'playing'} loading={false}>
 							Đoán
 						</Button>
 					</Space.Compact>
@@ -72,18 +66,8 @@ const GuessGame: React.FC = () => {
 					<div
 						className={styles.messageBox}
 						style={{
-							backgroundColor:
-								gameStatus === 'won'
-									? '#f6ffed'
-									: gameStatus === 'lost'
-									? '#fff1f0'
-									: '#e6f7ff',
-							borderColor:
-								gameStatus === 'won'
-									? '#52c41a'
-									: gameStatus === 'lost'
-									? '#ff4d4f'
-									: '#1890ff',
+							backgroundColor: gameStatus === 'won' ? '#f6ffed' : gameStatus === 'lost' ? '#fff1f0' : '#e6f7ff',
+							borderColor: gameStatus === 'won' ? '#52c41a' : gameStatus === 'lost' ? '#ff4d4f' : '#1890ff',
 							borderLeft: '4px solid',
 							padding: '12px 16px',
 							borderRadius: '2px',
@@ -117,7 +101,7 @@ const GuessGame: React.FC = () => {
 
 				{gameStatus !== 'playing' && (
 					<div style={{ textAlign: 'center', marginTop: 30 }}>
-						<Button type="primary" size="large" onClick={initGame}>
+						<Button type='primary' size='large' onClick={initGame}>
 							Chơi lại
 						</Button>
 					</div>

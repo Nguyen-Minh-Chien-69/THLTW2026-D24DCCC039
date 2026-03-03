@@ -8,8 +8,16 @@ import GoalForm from './GoalForm';
 import styles from './style.less';
 
 const LearningTracker: React.FC = () => {
-	const { subjects, studySessions, monthlyGoals, initData, deleteSubject, deleteStudySession, deleteMonthlyGoal, getSubjectProgress } =
-		useModel('learningtracker');
+	const {
+		subjects,
+		studySessions,
+		monthlyGoals,
+		initData,
+		deleteSubject,
+		deleteStudySession,
+		deleteMonthlyGoal,
+		getSubjectProgress,
+	} = useModel('learningtracker');
 
 	const [subjectFormVisible, setSubjectFormVisible] = useState(false);
 	const [studyFormVisible, setStudyFormVisible] = useState(false);
@@ -61,7 +69,8 @@ const LearningTracker: React.FC = () => {
 
 	const subjectItems = subjects.map((subject) => {
 		const progress = getSubjectProgress(subject.id, currentMonth);
-		const progressPercent = progress.targetHours > 0 ? Math.min(100, (progress.actualHours / progress.targetHours) * 100) : 0;
+		const progressPercent =
+			progress.targetHours > 0 ? Math.min(100, (progress.actualHours / progress.targetHours) * 100) : 0;
 
 		return {
 			key: subject.id,
@@ -78,7 +87,7 @@ const LearningTracker: React.FC = () => {
 					<div style={{ marginBottom: 20 }}>
 						<h4>Tiến Độ Tháng {currentMonth}</h4>
 						<Progress
-							type="circle"
+							type='circle'
 							percent={Math.round(progressPercent)}
 							format={(percent) => `${percent}%`}
 							success={{ percent: progress.isCompleted ? 100 : 0 }}
@@ -91,8 +100,8 @@ const LearningTracker: React.FC = () => {
 						<div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
 							<h4>Lịch Học</h4>
 							<Button
-								type="primary"
-								size="small"
+								type='primary'
+								size='small'
 								icon={<PlusOutlined />}
 								onClick={() => {
 									setSelectedSubjectId(subject.id);
@@ -105,7 +114,7 @@ const LearningTracker: React.FC = () => {
 						</div>
 
 						{progress.sessions.length === 0 ? (
-							<Empty description="Chưa có lịch học" />
+							<Empty description='Chưa có lịch học' />
 						) : (
 							<Table
 								dataSource={progress.sessions}
@@ -139,8 +148,8 @@ const LearningTracker: React.FC = () => {
 										render: (_, record: any) => (
 											<Space>
 												<Button
-													type="link"
-													size="small"
+													type='link'
+													size='small'
 													icon={<EditOutlined />}
 													onClick={() => {
 														setSelectedSubjectId(subject.id);
@@ -149,9 +158,9 @@ const LearningTracker: React.FC = () => {
 													}}
 												/>
 												<Button
-													type="link"
+													type='link'
 													danger
-													size="small"
+													size='small'
 													icon={<DeleteOutlined />}
 													onClick={() => handleDeleteSession(record.id)}
 												/>
@@ -160,8 +169,8 @@ const LearningTracker: React.FC = () => {
 									},
 								]}
 								pagination={false}
-								rowKey="id"
-								size="small"
+								rowKey='id'
+								size='small'
 							/>
 						)}
 					</div>
@@ -170,8 +179,8 @@ const LearningTracker: React.FC = () => {
 			extra: (
 				<Space onClick={(e) => e.stopPropagation()}>
 					<Button
-						type="link"
-						size="small"
+						type='link'
+						size='small'
 						icon={<EditOutlined />}
 						onClick={() => {
 							setEditSubjectId(subject.id);
@@ -179,9 +188,9 @@ const LearningTracker: React.FC = () => {
 						}}
 					/>
 					<Button
-						type="link"
+						type='link'
 						danger
-						size="small"
+						size='small'
 						icon={<DeleteOutlined />}
 						onClick={() => handleDeleteSubject(subject.id)}
 					/>
@@ -201,8 +210,8 @@ const LearningTracker: React.FC = () => {
 				<Row gutter={[16, 16]} style={{ marginBottom: 30 }}>
 					<Col xs={24} sm={12} md={6}>
 						<Button
-							type="primary"
-							size="large"
+							type='primary'
+							size='large'
 							block
 							onClick={() => {
 								setEditSubjectId('');
@@ -214,8 +223,8 @@ const LearningTracker: React.FC = () => {
 					</Col>
 					<Col xs={24} sm={12} md={6}>
 						<Button
-							type="default"
-							size="large"
+							type='default'
+							size='large'
 							block
 							onClick={() => {
 								setSelectedSubjectId('');
@@ -228,7 +237,7 @@ const LearningTracker: React.FC = () => {
 				</Row>
 
 				{subjects.length === 0 ? (
-					<Empty description="Chưa có môn học nào. Hãy thêm môn học mới!" />
+					<Empty description='Chưa có môn học nào. Hãy thêm môn học mới!' />
 				) : (
 					<Collapse items={subjectItems} />
 				)}
